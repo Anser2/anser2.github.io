@@ -43,6 +43,10 @@ button { font: 400 14px/1.4 var(--mono); color: inherit; cursor: pointer; }
 .nav a:hover { text-decoration: underline; text-underline-offset: 7px; }
 .nav .me { font-weight: 500; }
 .nav [aria-current] { text-decoration: underline 2px var(--rust); text-underline-offset: 7px; }
+/* keeps the whole menu on one line on phones */
+@media (max-width: 480px) {
+  .nav > span { width: 100%; justify-content: space-between; gap: 0 8px; font-size: 12.5px; }
+}
 .lead { margin-top: 22px; font-size: clamp(20px, 1.9vw, 24px); line-height: 1.45; }
 
 /* Greeting */
