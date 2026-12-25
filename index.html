@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="css/site.css">
   <script src="js/road.js" defer></script>
   <script src="js/demos.js" defer></script>
+  <script src="js/climb.js" defer></script>
 </head>
 <body>
 <header class="wrap">
@@ -39,7 +40,10 @@
 
 <main>
   <section class="road" aria-label="A road in any weather">
-    <div class="road-view"><canvas role="img" aria-label="A pixel drawing of a car on a road, seen from behind. Red lines ahead of it show the paths it thinks are possible."></canvas></div>
+    <div class="road-view">
+      <div class="gauge" role="meter" aria-label="Uncertainty" aria-valuemin="0" aria-valuemax="100" aria-valuenow="34"><span>Uncertainty <b>34%</b></span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+      <canvas role="img" aria-label="A pixel drawing of a car on a road, seen from behind. Red lines ahead of it show the paths it thinks are possible."></canvas>
+    </div>
     <div class="wrap road-controls">
       <div class="dials">
         <label><span>Fog <output>35</output></span><input class="dial" type="range" name="fog" min="0" max="100" value="35"></label>
@@ -53,7 +57,7 @@
         <span><button type="button" class="button" data-clear>Clear the sky</button> <button type="button" class="button" data-toggle>Pause</button></span>
       </div>
     </div>
-    <p class="wrap road-note">Change the weather. The less the car can see, the more futures it has to consider. This is a toy to show the idea, not my actual model.</p>
+    <p class="wrap road-note">Change the weather. The less the car can see, the more unsure it gets. This is a toy to show the idea, not my actual model.</p>
   </section>
 
   <section class="wrap about" aria-label="About">
@@ -101,7 +105,11 @@
         <div class="card-text">
           <small>Hazen.ai, 2025 to 2026</small>
           <h3>Reading difficult plates</h3>
-          <p>Too dark, too blurry, too bright. At Hazen.ai I trained models that turn a plate like the one on the left into something as clear as the one on the right, and say where it is from.</p>
+          <p>Too dark, too blurry, too bright. At Hazen.ai I trained models that turn a plate like the one on the left into something as clear as the one on the right, and say where it is from. The models are deployed in Saudi Arabia, the UAE, Qatar, Oman and Australia.</p>
+          <dl class="facts">
+            <div><dt>Average reading accuracy of the deployed models</dt><dd>about 95%</dd></div>
+            <div><dt>Precision and recall in every classification category</dt><dd>above 90%</dd></div>
+          </dl>
         </div>
       </article>
       <article class="card">
@@ -148,7 +156,7 @@
         <div class="card-text">
           <small>Research, finished</small>
           <h3>IceWatch</h3>
-          <p>A warning system for glacial lake floods in Pakistan. It watches one glacier by satellite and calls a flood with 85% accuracy.</p>
+          <p>A warning system for glacial lake floods in Pakistan, with 85% accuracy. Two streams check each other: one studies satellite images, the other reads open data on the glacier’s speed and temperature. It detected the 2022 flood at Shisper Glacier.</p>
         </div>
         <a class="card-link" href="https://icewatch.streamlit.app/"><span>Open the dashboard</span><svg class="arrow" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 6h16V2h4v2h2v2h4v4h-4v2h-2v2h-4v-4H0z"/></svg></a>
       </article>
@@ -193,6 +201,7 @@
   </section>
 
   <section class="path" id="path">
+    <canvas class="climb" aria-hidden="true"></canvas>
     <div class="wrap stack">
       <h2 class="title">How I got here</h2>
       <ol>
