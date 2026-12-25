@@ -46,7 +46,7 @@ function develop() {
   if (developing || !queue.length) return;
   developing = true;
   queue.shift().classList.add('on');
-  setTimeout(() => { developing = false; develop(); }, 140);
+  setTimeout(() => { developing = false; develop(); }, queue.length > 6 ? 45 : 140);
 }
 
 // Clips load and play only while they are on screen
