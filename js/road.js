@@ -1,10 +1,12 @@
 // The road on the front page: a pixel drawing on a canvas, redrawn about 20 times a second.
-// Fog, rain, snow and night all add doubt. More doubt means more red paths and a slower car.
+// Fog, rain, snow and night all add doubt. The more doubt, the more the paths spread and change,
+// and the car slows, wavers and in the end stops.
 class Road {
   state = { fog: 35, rain: 0, snow: 0, night: 0, playing: true };
   // darkest to lightest, then the one accent
   tones = ['#1d1611', '#4d3527', '#8f6243', '#cfae87', '#f6eddc'];
   accent = '#c2532a';
+  question = ['.###.', '#...#', '...##', '..#..', '..#..', '.....', '..#..'];
   bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 
   constructor(root) {
@@ -12,6 +14,7 @@ class Road {
     this.wrap = this.canvas.parentElement;
     this.paths = root.querySelector('[data-paths]');
     this.says = root.querySelector('[data-says]');
+    this.gauge = root.querySelector('.gauge');
     this.toggle = root.querySelector('[data-toggle]');
     this.dials = [...root.querySelectorAll('.dial')];
     this.still = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,9 +36,14 @@ class Road {
     Object.assign(this.state, change);
     const u = this.doubt();
     const paths = 1 + 2 * Math.round(Math.min(1, u * 1.05) * 4);
-    const says = u < 0.22 ? 'The road is clear. It sees one path and takes it.'
-      : u < 0.72 ? 'It is less sure now. Several paths look possible, so it slows down.'
+    const says = u < 0.2 ? 'The road is clear. It sees one path and takes it.'
+      : u < 0.5 ? 'It is less sure now. Several paths look possible, so it slows down.'
+      : u < 0.8 ? 'It is confused. It keeps changing its mind, so it wavers and crawls.'
       : 'It can no longer tell which path is real, so it stops.';
+    const percent = Math.round(u * 100);
+    this.gauge.setAttribute('aria-valuenow', percent);
+    this.gauge.querySelector('b').textContent = percent + '%';
+    this.gauge.querySelectorAll('i').forEach((bar, n) => bar.classList.toggle('on', percent >= n * 10 + 5));
     this.paths.textContent = paths === 1 ? '1 path' : paths + ' paths';
     if (this.says.textContent !== says) this.says.textContent = says;
     this.toggle.textContent = this.state.playing ? 'Pause' : 'Play';
@@ -70,7 +78,7 @@ class Road {
 
   doubt() {
     const { fog, rain, snow, night } = this.state;
-    return 1 - (1 - 0.96 * fog / 100) * (1 - 0.4 * rain / 100) * (1 - 0.45 * snow / 100) * (1 - 0.4 * night / 100);
+    return 1 - (1 - 0.96 * fog / 100) * (1 - 0.62 * rain / 100) * (1 - 0.62 * snow / 100) * (1 - 0.5 * night / 100);
   }
 
   run() {
@@ -87,6 +95,11 @@ class Road {
       if (this.v < 0.01 && want === 0) this.v = 0;
       this.s = (this.s || 0) + this.v * Math.min(dt, 90) * 0.011;
       this.t = (this.t || 0) + Math.min(dt, 90) / 1000;
+      // an unsure driver drifts from side to side, and stays where it stopped
+      const pull = 0.62 * this.doubt() * (Math.sin(this.t * 2.1) + 0.5 * Math.sin(this.t * 3.7 + 1));
+      const turn = (pull - (this.drift || 0)) * 0.16 * Math.min(1, this.v * 4);
+      this.drift = (this.drift || 0) + turn;
+      this.lean = Math.max(-1, Math.min(1, turn * 22));
       this.draw();
     };
     this.raf = requestAnimationFrame(step);
@@ -209,35 +222,53 @@ class Road {
     const put = (x, y, c) => { x = Math.floor(x); y = Math.floor(y); if (x >= 0 && x < W && y >= 0 && y < H) buf[y * W + x] = pal[c]; };
     const box = (x, y, w, h, c) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) put(x + i, y + j, c); };
 
-    // the paths it is considering
-    const zc = 1.3, far = mix(34, 7, Math.min(1, u * 1.15));
-    for (let y = hor + 1; y < H; y++) {
-      const z = K / (y - hor + 0.6);
-      if (z < zc + 0.3 || z > far) continue;
-      const w = Math.max(1, Math.round(F * 0.045 / z));
-      for (let n = -4; n <= 4; n++) {
-        const m = Math.abs(n);
-        if (m > 1 && bayer[(y & 3) * 4 + (n & 3)] > 1.2 - m * 0.15) continue;
-        const off = n * u * (0.62 + snow * 0.2) * Math.pow(Math.max(0, z - zc) / 5.7, 0.9);
+    // the paths it is considering; the solid one is its pick, which it changes more often the less sure it is
+    const zc = 1.3, far = mix(34, 9, Math.min(1, u * 1.15)), drift = this.drift || 0;
+    const pick = u < 0.2 ? 0 : Math.round((this.hash(Math.floor(t * (0.6 + u * 1.6))) - 0.5) * 8);
+    const path = (n, wide) => {
+      for (let y = hor + 1; y < H; y++) {
+        const z = K / (y - hor + 0.6);
+        if (z < zc + 0.3 || z > far) continue;
+        if (n !== pick && bayer[(y & 3) * 4 + (n & 3)] > 0.95 - Math.abs(n) * 0.06 - u * 0.12) continue;
+        const ahead = Math.max(0, z - zc) / 5.7;
+        const sway = u * u * 0.5 * Math.sin(t * 2.4 + n * 1.9 + z * 0.4) * Math.min(1, ahead);
+        const off = n * u * (0.62 + snow * 0.2) * Math.pow(ahead, 0.9) + sway + drift * Math.max(0, 1 - ahead * 1.4);
+        const w = Math.max(1, Math.round(F * 0.045 * wide / z));
         box(W / 2 + (X(z) + off) * F / z - w / 2, y, w, 1, 5);
       }
-    }
+    };
+    for (let n = -4; n <= 4; n++) if (n !== pick) path(n, 1);
+    path(pick, 2);
 
     // the car, seen from behind
     const cw = Math.round(F * 0.56 / zc), ch = Math.round(cw * 0.62), bob = this.v > 0.1 && Math.floor(t * 7) % 3 === 0 ? 1 : 0;
-    const x0 = Math.round(W / 2 - cw / 2), y0 = Math.round(hor + K / zc - ch) + bob, uw = (q) => Math.max(1, Math.round(cw * q));
+    const lean = Math.round((this.lean || 0) * cw * 0.09);
+    const x0 = Math.round(W / 2 + drift * F / zc - cw / 2), y0 = Math.round(hor + K / zc - ch) + bob, uw = (q) => Math.max(1, Math.round(cw * q));
     box(x0 - 1, y0 + ch - 1 - bob, cw + 2, 2, 0);
     box(x0 + uw(0.06), y0 + uw(0.5), uw(0.18), uw(0.14), 0); box(x0 + cw - uw(0.24), y0 + uw(0.5), uw(0.18), uw(0.14), 0);
-    box(x0 + uw(0.15), y0 - 1, cw - 2 * uw(0.15), uw(0.26), 0);
-    box(x0 + uw(0.19), y0, cw - 2 * uw(0.19), uw(0.06), 4);
-    box(x0 + uw(0.21), y0 + uw(0.08), cw - 2 * uw(0.21), uw(0.13), 2);
-    box(x0 + uw(0.21), y0 + uw(0.08), uw(0.16), uw(0.04), 3);
+    box(x0 + lean + uw(0.15), y0 - 1, cw - 2 * uw(0.15), uw(0.26), 0);
+    box(x0 + lean + uw(0.19), y0, cw - 2 * uw(0.19), uw(0.06), 4);
+    box(x0 + lean + uw(0.21), y0 + uw(0.08), cw - 2 * uw(0.21), uw(0.13), 2);
+    box(x0 + lean + uw(0.21), y0 + uw(0.08), uw(0.16), uw(0.04), 3);
     box(x0 - 1, y0 + uw(0.22), cw + 2, uw(0.33), 0);
     box(x0, y0 + uw(0.24), cw, uw(0.28), 4);
     box(x0, y0 + uw(0.43), cw, uw(0.09), 3);
-    const stop = u > 0.3 ? 5 : 2;
+    const stop = u > 0.8 ? (Math.floor(t * 3) % 2 ? 5 : 1) : u > 0.3 ? 5 : 2;
     box(x0 + uw(0.04), y0 + uw(0.28), uw(0.17), uw(0.09), stop); box(x0 + cw - uw(0.21), y0 + uw(0.28), uw(0.17), uw(0.09), stop);
     box(x0 + Math.round(cw / 2) - uw(0.12), y0 + uw(0.33), uw(0.24), uw(0.09), 1);
+
+    // question marks over the car once it is confused
+    const marks = u < 0.5 ? 0 : u < 0.8 ? 1 : 3;
+    if (marks) {
+      const k = Math.max(1, Math.round(W / 190)), bw = (marks * 6 + 3) * k, bh = 11 * k;
+      const bx = Math.min(x0 + cw + 2 * k, W - bw - 3 * k), by = y0 - bh + k - (Math.floor(t * 3) % 2) * k;
+      box(bx - k, by - k, bw + 2 * k, bh + 2 * k, 0);
+      box(bx, by, bw, bh, 4);
+      box(bx - k, by + bh, 3 * k, 2 * k, 0);
+      for (let m = 0; m < marks; m++) this.question.forEach((row, j) => [...row].forEach((c, i) => {
+        if (c === '#') box(bx + (2 + m * 6 + i) * k, by + (2 + j) * k, k, k, 5);
+      }));
+    }
 
     // rain and snow in the air
     for (let k = 0; k < rain * W * 0.9; k++) {
