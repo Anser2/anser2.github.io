@@ -55,6 +55,17 @@
     "tiny": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAoBAMAAAAbPVchAAAAD1BMVEUdFhFNNSePYkPProf27dyO6VM2AAABRUlEQVR4nD2RQXITQRRDn5q/pjXmALE5QVLF/W8AnCDxFGuKUcM6/ixsKC2lJy2kL45jiK+Xr2QYY8CY2R6EAJCFVuphg+Ecxp4k/Fc9iQdtzBzrHw8oq6YefAPusSckIYIVld33/Qa7K48+FnFcnrqXTdGmIph7rxfFR6hu6zWI9m03xVIHkdb8/EpdOA7MwsJOJSigzDhJvbG18Wpmt6lYHaKNtwBlbrgZNADlFdKIpyU65XjrAMcN5PrNPuYVeelA1tZqNWrBXEi9geC2WlunfGxOx5ygu4d17CyvtUArA2/nvnDxc3fbtZ98Hfw4RQFWnbfj9PTt+aY20JWM8/c/2sci6lU9Xn7280fsd4DKuPbQkQ9JUAujDTP8vgNCQOs0Eb9AbDQwbohGIAnxSZKAYt7feVerCUgS+qx7oBwDmhM15C/Y7L063iikGQAAAABJRU5ErkJggg=="
   },
   {
+    "id": "very-green-truck",
+    "name": "A very green truck",
+    "key": "9a08796518a53f15",
+    "large": "captures/very-green-truck-large.jpg",
+    "small": "captures/very-green-truck.jpg",
+    "width": 4284,
+    "height": 5712,
+    "pixels": "captures/very-green-truck-pixels.png",
+    "tiny": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAoBAMAAAAbPVchAAAAD1BMVEUdFhFNNSePYkPProf27dyO6VM2AAABK0lEQVR4nEWSS47UABBDn6NaE4c9GkgfgfsfAU4ATLMfEYcDtFmkRyxLZbs+tr6qQKACGFYCpqqgQ+ACQNEYQuWL0AkEX6CKwQCrClIZQp5tNjRgWAUUsG5+TuhprLHjglrcVje45Cug4xJ8sYFB6ABVVWGqukBWgMx54VCIYdYt1ZPuMDqi6zYUGLT5AOKsEN2uw0x6vgTtfupBIcN5bRID0vh/RWGCqhKVWB2MSliDcYewrGwJEDIm/rC8rssfF6Nd5nz7+5hPy+OE0Rfw49ZlJXvvywlo18ee8pksa39871Hc4+c3PHrcueNXp3funs9vW+uuR7u8wPS3+ksFWKJt2u2R4ljgVfuRasO68qEd4DI5DgPh3f+7o/2y6t3yudJEnhl6/uddxP8Aq96l6bg4vkYAAAAASUVORK5CYII="
+  },
+  {
     "id": "nittany-lion",
     "name": "The Nittany Lion",
     "key": "25c7d422111f008d",
@@ -64,6 +75,17 @@
     "height": 5712,
     "pixels": "captures/nittany-lion-pixels.png",
     "tiny": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAoBAMAAAAbPVchAAAAD1BMVEUdFhFNNSePYkPProf27dyO6VM2AAABTUlEQVR4nDXMvVVcQRQE4erH2ExfbQDaBfn6yz8F6SgBeEqAuYMPLYOj8j6n9HgjvZZPAGoYyHzBBPCg3ZzqjogeR5Fld2ZPoHW5vT9DE0Xu0g8WTdCiAjw8lEqiKCgNroSp4FDXv6NP1BDg0GZM4ijbZNzfnsb2ZmOUVhZjJk4l77izokLpWhAFecAkvt9RQB6ieT3SBGlu1ccrKAIjUQXicOmTxoRcHsiTYs0M0dzdeGFJvayCXMrJL2h8dNNr5Xz9UoJWEe6+oejtNzAas7aXmK1weIaZNTO5+bslLIr55+smyrBlvajt/blh6KhIwq+1dzRuRboMiMBoAS1wI3rYkALiPFPHXrSaZnMWrZ8WH2Up0uX63++buUcM0EWeEFOlakfmmaAalZnZczFBzAOd3TSntFEfzjQk074yOXrvhmP31lYzYoOYyTLwDwkcxNnRFQtSAAAAAElFTkSuQmCC"
+  },
+  {
+    "id": "old-rooftops-blue-sky",
+    "name": "Old rooftops, blue sky",
+    "key": "9d92e301fe86fd58",
+    "large": "captures/old-rooftops-blue-sky-large.jpg",
+    "small": "captures/old-rooftops-blue-sky.jpg",
+    "width": 4284,
+    "height": 5712,
+    "pixels": "captures/old-rooftops-blue-sky-pixels.png",
+    "tiny": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAoBAMAAAAbPVchAAAAD1BMVEUdFhFNNSePYkPProf27dyO6VM2AAABJElEQVR4nE2SMZIbMQwEe7YYG0N9wKe6/3/FX5DOuZegHHvhgLu2GLHQmBkUSKES1zEy8FbTdXEu4jfo9MV9llpceAmkNyhofndD0oWXbvF/GPVlcyU2vARnjPQfO436pTznIVdfLMt2tvcyaWgLc0s/nKrmpXWVDbS51pIZmuDmFeSKaYuWhiSV0EnaGk8+nIWrjU6KnlOgpN2fd8CUEa6mXSEnQ9nJaIddpvoRBwRbJiKVmSRzbrbjIMomMtzGHPr1u+9TuWVpgxqKuh8E301LtN/EF894xbefzS9THf95FR+1tQR1GFOKJ25QFPujuxei5TbFg563fetF86vXqM/4ipqRiO0jz2+j4aH75j6co4Sz0C02nPFDtd6jxmfhw0Aa/gLcFYr+48CjsQAAAABJRU5ErkJggg=="
   },
   {
     "id": "squirrel-and-its-lunch",
