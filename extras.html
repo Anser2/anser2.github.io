@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Extras, Anser Sohaib</title>
+  <meta name="description" content="The fun things I capture as I explore the world and find my way around new places.">
+  <meta name="author" content="Muhammad Anser Sohaib">
+  <meta name="theme-color" content="#faf6ee">
+  <meta property="og:title" content="Extras, Anser Sohaib">
+  <meta property="og:description" content="The fun things I capture as I explore the world and find my way around new places.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anser2.github.io/extras.html">
+  <meta property="og:image" content="https://anser2.github.io/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/icon-large.png">
+  <link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/extras.js" type="module"></script>
+</head>
+<body>
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="me" href="./">Anser Sohaib</a>
+    <span><a href="./#made">Work</a> <a href="./#papers">Papers</a> <a href="./#path">Path</a> <a href="mailto:msohaib@iu.edu">Write to me</a> <a href="extras.html" aria-current="page">Extras</a></span>
+  </nav>
+  <div class="extras-head">
+    <div>
+      <h1>Extras</h1>
+      <p class="lead">Nothing here is research. These are the extras, the fun things I capture as I keep moving forward, explore the world and find my way around new places.</p>
+    </div>
+    <div class="extras-tools">
+      <svg class="camera" viewBox="0 0 22 17" shape-rendering="crispEdges" aria-hidden="true"><path class="flash" fill="#b0481f" d="M16 0h1v2h-1zM12 1h1v1h1v1h-2zM20 1h1v2h-2v-1h1z"/><path fill="#1d1611" d="M7 3h6v1h1v1h6v1h1v10h-1v1H2v-1H1V6h1V5h4V4h1z"/><path fill="#cfae87" d="M2 8h18v6H2z"/><path fill="#1d1611" d="M9 7h4v1h1v1h1v4h-1v1h-1v1H9v-1H8v-1H7V9h1V8h1z"/><path fill="#8f6243" d="M9 9h4v4H9z"/><path fill="#faf6ee" d="M9 9h2v1h-1v1H9zM15 6h4v1h-4z"/><path fill="#b0481f" d="M3 6h3v1H3z"/></svg>
+      <button type="button" class="button" data-toggle hidden>Pause clips</button>
+      <button type="button" class="button" data-shuffle hidden>Shuffle</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- The pictures come from captures/list.json -->
+  <div class="wall few one">
+    <div class="wall-end"><p>That is the roll so far. More when I get somewhere new.</p></div>
+  </div>
+  <template id="play-mark"><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#1d1611" d="M0 0h11v11H0z"/><path fill="#faf6ee" d="M3 2h2v1h1v1h1v1h1v1h-1v1H6v1H5v1H3z"/></svg></template>
+</main>
+
+<footer class="foot">
+  <div class="wrap stack">
+    <blockquote>I find inspiration in nature’s resilience, and often see reflections of it in the AI systems I aim to design.</blockquote>
+    <p>My papers live on <a href="https://scholar.google.com/citations?user=j4Ohd7IAAAAJ&amp;hl=en">Scholar</a>, my code on <a href="https://github.com/Anser2">GitHub</a>, and a tidier version of me on <a href="https://linkedin.com/in/ansersohaib">LinkedIn</a>. Or skip all that and <a href="mailto:msohaib@iu.edu">write to me</a>.</p>
+    <small>Muhammad Anser Sohaib, Bloomington, Indiana</small>
+  </div>
+</footer>
+
+<dialog class="viewer">
+  <div class="viewer-bar"><span data-count></span><button type="button" class="button" data-close>Close</button></div>
+  <div class="viewer-big" data-big></div>
+  <div class="viewer-bar"><p data-name></p><div data-steps><button type="button" class="button" data-back>Back</button> <button type="button" class="button" data-next>Next</button></div></div>
+</dialog>
+</body>
+</html>

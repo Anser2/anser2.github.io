@@ -1,362 +1,233 @@
-<!DOCTYPE HTML>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Anser</title>
-    <meta name="author" content="Muhammad Anser Sohaib">
-    <link rel="stylesheet" href="stylesheet.css">
-    <link rel="icon" href="images/favicon/favicon.ico">
-    <style>
-      .news-section {
-        background: linear-gradient(135deg, #fff3e0 0%, #ffe0b3 100%);
-        border-radius: 10px;
-        padding: 20px;
-        margin: 20px 0;
-        border-left: 4px solid #ff8c00;
-      }
-      
-      .news-header {
-        display: flex;
-        align-items: center;
-        margin-bottom: 15px;
-      }
-      
-      .animated-star {
-        font-size: 20px;
-        margin-right: 10px;
-        animation: twinkle 2s infinite;
-        color: #ff8c00;
-      }
-      
-      @keyframes twinkle {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.3; transform: scale(1.2); }
-      }
-      
-      .news-title {
-        font-size: 24px;
-        font-weight: bold;
-        color: #333;
-        margin: 0;
-      }
-      
-      .news-item {
-        margin-bottom: 15px;
-        padding: 12px;
-        background: rgba(255, 255, 255, 0.8);
-        border-radius: 6px;
-        border-left: 3px solid #ff8c00;
-        transition: all 0.3s ease;
-      }
-      
-      .news-item:hover {
-        background: rgba(255, 140, 0, 0.1);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(255, 140, 0, 0.2);
-      }
-      
-      .news-date {
-        color: #666;
-        font-size: 14px;
-        font-weight: bold;
-      }
-      
-      .news-content {
-        margin-top: 5px;
-        color: #444;
-        line-height: 1.4;
-      }
-      
-      .publication-item {
-        display: flex;
-        align-items: flex-start;
-        margin-bottom: 25px;
-        padding: 15px;
-        border-radius: 8px;
-        background: rgba(248, 249, 250, 0.5);
-        border: 1px solid #e9ecef;
-      }
-      
-      .publication-image {
-        width: 120px;
-        height: 80px;
-        background: #f8f9fa;
-        border: 2px dashed #dee2e6;
-        border-radius: 6px;
-        margin-right: 20px;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #6c757d;
-        font-size: 12px;
-        text-align: center;
-        overflow: hidden;
-      }
-      
-      .publication-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 4px;
-      }
-      
-      .publication-content {
-        flex: 1;
-      }
-      
-      .publication-title {
-        font-weight: bold;
-        margin-bottom: 5px;
-        color: #333;
-      }
-      
-      .publication-authors {
-        color: #666;
-        font-size: 14px;
-        margin-bottom: 5px;
-      }
-      
-      .publication-venue {
-        color: #4a90e2;
-        font-style: italic;
-        font-size: 14px;
-        margin-bottom: 8px;
-      }
-      
-      .publication-links {
-        display: flex;
-        gap: 10px;
-      }
-      
-      .publication-link {
-        padding: 4px 8px;
-        background: #e3f2fd;
-        color: #1565c0;
-        text-decoration: none;
-        border-radius: 4px;
-        font-size: 12px;
-        border: 1px solid #bbdefb;
-        transition: background-color 0.2s;
-      }
-      
-      .publication-link:hover {
-        background: #bbdefb;
-      }
-      
-      /* General link hover effects */
-      a:hover {
-        color: #ff8c00;
-        text-decoration: underline;
-        transition: all 0.3s ease;
-      }
-      
-      /* Profile links hover effects */
-      p[style*="text-align:center"] a:hover {
-        background: rgba(255, 140, 0, 0.1);
-        padding: 2px 4px;
-        border-radius: 3px;
-        transform: translateY(-1px);
-      }
-    </style>
-  </head>
-  <body>
-    <table style="width:100%;max-width:800px;border:0;border-spacing:0;border-collapse:separate;margin:0 auto;"><tbody>
-      <tr>
-        <td>
-          <!-- Header Section -->
-          <table style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin:0 auto;"><tbody>
-            <tr>
-              <td style="padding:2.5%;width:63%;vertical-align:middle">
-                <p class="name" style="text-align:center;">Muhammad Anser Sohaib</p>
-                <p>
-                  Hi, I'm Anser! I'm a Software Engineer at <a href="https://hazen.ai">Hazen.ai</a> developing production ML models deployed across highway and community surveillance systems internationally. My research focuses on efficient AI systems, particularly quantization techniques for edge deployment and intelligent resource optimization.
-                </p>
-                <p>
-                  I investigate how to make advanced AI models truly deployable on edge devices through novel compression and security-aware optimization techniques. The challenge lies in universal accessibility and practical deployment across diverse hardware constraints.
-                </p>
-                <p>
-                  I find inspiration in nature’s resilience, often seeing reflections of it in the AI systems I aim to design.
-                </p>
-                <p style="text-align:center">
-                  <a href="mailto:ansersohaib.study@gmail.com">Email</a> &nbsp;/&nbsp;
-                  <a href="https://linkedin.com/in/ansersohaib">LinkedIn</a> &nbsp;/&nbsp;
-                  <a href="https://drive.google.com/file/d/1M1Yzt0B9wBAc6ndYsyAZBwP6PJ5Y7VeG/view?usp=sharing">CV</a> &nbsp;/&nbsp;
-                  <a href="https://github.com/Anser2">Github</a>
-                </p>
-              </td>
-              <td style="padding:2.5%;width:37%;max-width:37%;vertical-align:middle">
-                <a href="images/anser_in_mountain.jpg"><img style="width:100%;max-width:100%;object-fit:cover;border-radius:50%;" alt="profile photo" src="images/anser_in_mountain.jpg"></a>
-              </td>
-            </tr>
-          </tbody></table>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anser Sohaib</title>
+  <meta name="description" content="PhD student at Indiana University Bloomington, working at the intersection of AI and security.">
+  <meta name="author" content="Muhammad Anser Sohaib">
+  <meta name="theme-color" content="#faf6ee">
+  <meta property="og:title" content="Anser Sohaib">
+  <meta property="og:description" content="PhD student at Indiana University Bloomington, working at the intersection of AI and security.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://anser2.github.io/">
+  <meta property="og:image" content="https://anser2.github.io/img/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icon.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="img/icon-large.png">
+  <link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script src="js/road.js" defer></script>
+  <script src="js/demos.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="me" href="./">Anser Sohaib</a>
+    <span><a href="#made">Work</a> <a href="#papers">Papers</a> <a href="#path">Path</a> <a href="mailto:msohaib@iu.edu">Write to me</a> <a href="extras.html">Extras</a></span>
+  </nav>
+  <div class="hello">
+    <div>
+      <h1>Greetings. I’m Anser.<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="lead">I work at the intersection of AI and security. How do machine learning models behave when a situation turns uncertain, and what can we do to keep it from turning dangerous?</p>
+    </div>
+    <!-- To change the photo, replace img/anser.jpg with any square picture -->
+    <img src="img/anser.jpg" alt="Anser outdoors, looking up into the sun" width="212" height="212">
+  </div>
+</header>
 
-          <!-- News Section -->
-          <table style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin:0 auto;"><tbody>
-            <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <div class="news-section">
-                  <div class="news-header">
-                    <span class="animated-star">★</span>
-                    <h2 class="news-title">Latest News</h2>
-                  </div>
-                  
-                  <div class="news-item">
-                    <div class="news-date">June 2025</div>
-                    <div class="news-content">
-                      Started as Associate Software Engineer at Hazen.ai, working on production ML models for surveillance systems.
-                    </div>
-                  </div>
-                  
-                  <div class="news-item">
-                    <div class="news-date">July 2025</div>
-                    <div class="news-content">
-                      Three research papers submitted to top-tier conferences including NeurIPS 2025 and IEEE journals.
-                    </div>
-                  </div>
-                  
-                  <div class="news-item">
-                    <div class="news-date">May 2025</div>
-                    <div class="news-content">
-                      Graduated with BSc Electrical Engineering from NUST with focus on AI and Machine Learning.
-                    </div>
-                  </div>
+<main>
+  <section class="road" aria-label="A road in any weather">
+    <div class="road-view"><canvas role="img" aria-label="A pixel drawing of a car on a road, seen from behind. Red lines ahead of it show the paths it thinks are possible."></canvas></div>
+    <div class="wrap road-controls">
+      <div class="dials">
+        <label><span>Fog <output>35</output></span><input class="dial" type="range" name="fog" min="0" max="100" value="35"></label>
+        <label><span>Rain <output>0</output></span><input class="dial" type="range" name="rain" min="0" max="100" value="0"></label>
+        <label><span>Snow <output>0</output></span><input class="dial" type="range" name="snow" min="0" max="100" value="0"></label>
+        <label><span>Day to night <output>0</output></span><input class="dial" type="range" name="night" min="0" max="100" value="0"></label>
+      </div>
+      <div class="road-says">
+        <strong data-paths>3 paths</strong>
+        <p data-says aria-live="polite">It is less sure now. Several paths look possible, so it slows down.</p>
+        <span><button type="button" class="button" data-clear>Clear the sky</button> <button type="button" class="button" data-toggle>Pause</button></span>
+      </div>
+    </div>
+    <p class="wrap road-note">Change the weather. The less the car can see, the more futures it has to consider. This is a toy to show the idea, not my actual model.</p>
+  </section>
 
-                  <div class="news-item">
-                    <div class="news-date">April 2025</div>
-                    <div class="news-content">
-                      Presented a Poster for my FYDP at Open House 2025
-                    </div>
-                  </div>
+  <section class="wrap about" aria-label="About">
+    <div>
+      <h2 class="label">Studying</h2>
+      <p>I am in the first year of my PhD at Indiana University Bloomington, with <a href="https://kimhyungsub.github.io/">Dr. Hyungsub Kim</a>. We study how a self-driving vehicle sees and decides when its surroundings change, and look for its failures in simulation first.</p>
+    </div>
+    <div>
+      <h2 class="label">Works on</h2>
+      <ul>
+        <li>ML security</li>
+        <li>Reliable perception</li>
+        <li>Efficient models on edge devices</li>
+        <li>Data structures and algorithms</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="label">Next</h2>
+      <!-- Internship line -->
+      <p>Summer 2027 is still open. I would like to spend it on a research internship in ML security.</p>
+      <a class="write" href="mailto:msohaib@iu.edu">Write to me</a>
+    </div>
+  </section>
 
-                  <div class="news-item">
-                    <div class="news-date">January 2022</div>
-                    <div class="news-content">
-                      Got tuition fee scholarship from NUST.
-                    </div>
-                  </div>
+  <section class="wrap stack made" id="made">
+    <h2 class="title">Things I have made</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="card-picture">
+          <div class="demo plates shown">
+            <div class="plates-top"><img src="img/logos/hazen.svg" alt="Hazen.ai" width="112" height="28"><button type="button" class="link-button" data-toggle>Pause</button></div>
+            <div class="demo-pair">
+              <div class="frame frame-in"><img class="on" src="img/plates/night-photo.webp" alt="Drawing of an invented license plate, too dark"></div>
+              <svg class="arrow" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 6h16V2h4v2h2v2h4v4h-4v2h-2v2h-4v-4H0z"/></svg>
+              <div class="frame frame-out"><img class="on" src="img/plates/night-clean.webp" alt="The same plate drawn clean. It reads TAV 0217"></div>
+            </div>
+            <dl>
+              <div style="--n: 0"><dt>Country</dt><dd><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM9 1h1v1h-1zM3 3h5v1h-5zM3 4h5v1h-5zM0 5h2v1h-2zM3 5h5v1h-5zM9 5h2v1h-2zM3 6h5v1h-5zM3 7h5v1h-5zM1 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM5 10h1v1h-1z"/></svg><span>Solvara</span></dd></div>
+              <div style="--n: 1"><dt>State</dt><dd><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v1h-3zM4 1h1v1h-1zM6 1h1v1h-1zM4 2h3v1h-3zM5 3h1v1h-1zM2 4h7v1h-7zM5 5h1v1h-1zM0 6h1v1h-1zM5 6h1v1h-1zM10 6h1v1h-1zM0 7h2v1h-2zM5 7h1v1h-1zM9 7h2v1h-2zM1 8h2v1h-2zM5 8h1v1h-1zM8 8h2v1h-2zM2 9h7v1h-7zM4 10h3v1h-3z"/></svg><span>Harbor</span></dd></div>
+              <div style="--n: 2"><dt>Category</dt><dd><svg viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h3v1h-3zM6 0h3v1h-3zM0 1h3v1h-3zM6 1h3v1h-3zM0 2h3v1h-3zM6 2h3v1h-3zM3 3h3v1h-3zM9 3h2v1h-2zM3 4h3v1h-3zM9 4h2v1h-2zM3 5h3v1h-3zM9 5h2v1h-2zM0 6h3v1h-3zM6 6h3v1h-3zM0 7h3v1h-3zM6 7h3v1h-3zM0 8h3v1h-3zM6 8h3v1h-3zM0 10h11v1h-11z"/></svg><span>Taxi</span></dd></div>
+            </dl>
+            <small>Illustration. Plates, symbols and places are invented.</small>
+          </div>
+        </div>
+        <div class="card-text">
+          <small>Hazen.ai, 2025 to 2026</small>
+          <h3>Reading difficult plates</h3>
+          <p>Too dark, too blurry, too bright. At Hazen.ai I trained models that turn a plate like the one on the left into something as clear as the one on the right, and say where it is from.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-picture">
+          <div class="demo maps shown">
+            <div class="demo-pair">
+              <div class="frame frame-in"><img class="on" src="img/maps/1-photo.jpg" alt="Aerial photo of a city"></div>
+              <svg class="arrow" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 6h16V2h4v2h2v2h4v4h-4v2h-2v2h-4v-4H0z"/></svg>
+              <div class="frame frame-out"><img class="on" src="img/maps/1-map.jpg" alt="The street map the model drew from that photo"></div>
+            </div>
+            <div class="maps-foot"><span>Photo in, map out</span><button type="button" class="link-button" data-toggle>Pause</button></div>
+          </div>
+        </div>
+        <div class="card-text">
+          <small>Side project, 2024</small>
+          <h3>Aerial photos into street maps</h3>
+          <p>I trained a Pix2Pix network to look at a real photo of a city from above and draw the street map of it. These are its own results.</p>
+        </div>
+        <a class="card-link" href="https://github.com/Anser2/Converting-aerial-satellite-imagery-into-map-routes-using-Generative-Adverserial-Networks"><span>See the notebook</span><svg class="arrow" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 6h16V2h4v2h2v2h4v4h-4v2h-2v2h-4v-4H0z"/></svg></a>
+      </article>
+      <article class="card">
+        <div class="card-picture">
+          <div class="quiz" role="img" aria-label="Drawing of a graded quiz with one mistake explained">
+            <div>
+              <p>Quiz 3 <span>2 / 3</span></p>
+              <p>2x + 6 = 10, x = ? <span>2&ensp;right</span></p>
+              <p>7 × 8 = ? <span>56&ensp;right</span></p>
+              <p>Slope of x² at x = 3? <span class="wrong"><s>9</s>&ensp;wrong</span></p>
+              <p>You squared 3. The slope is the derivative, 2x, so the answer is 6.</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-text">
+          <small>Web app</small>
+          <h3>NeuralGrader</h3>
+          <p>It grades quizzes, then points out each mistake and explains it. Grading time fell by almost 90%.</p>
+        </div>
+        <a class="card-link" href="https://github.com/Anser2/NeuralGrader"><span>See the code</span><svg class="arrow" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 6h16V2h4v2h2v2h4v4h-4v2h-2v2h-4v-4H0z"/></svg></a>
+      </article>
+      <article class="card">
+        <div class="card-picture">
+          <img class="shisper" src="img/shisper.jpg" alt="Satellite view of the study area around the Shisper Glacier" loading="lazy">
+        </div>
+        <div class="card-text">
+          <small>Research, finished</small>
+          <h3>IceWatch</h3>
+          <p>A warning system for glacial lake floods in Pakistan. It watches one glacier by satellite and calls a flood with 85% accuracy.</p>
+        </div>
+        <a class="card-link" href="https://icewatch.streamlit.app/"><span>Open the dashboard</span><svg class="arrow" viewBox="0 0 26 16" aria-hidden="true"><path d="M0 6h16V2h4v2h2v2h4v4h-4v2h-2v2h-4v-4H0z"/></svg></a>
+      </article>
+    </div>
+    <div>
+      <h3 class="label">More on GitHub</h3>
+      <div class="more">
+        <a href="https://github.com/Anser2/Vibrational-Analysis-of-a-rotating-shaft-of-a-motor-using-deep-learning"><b>Listening to a motor</b><span>Finds a faulty shaft from its vibrations</span></a>
+        <a href="https://github.com/Anser2/Neural-Network-Coded-from-Scratch-No-Pandas-No-TensorFlow-Only-Numpy-"><b>A neural network, by hand</b><span>Built with nothing but NumPy</span></a>
+        <a href="https://github.com/Anser2/Artistic-Images-using-Neural-Style-Transfer"><b>Photos as paintings</b><span>Neural style transfer with VGG-19</span></a>
+        <a href="https://github.com/Anser2/parallel-and-distributed-processing"><b>Many cores at once</b><span>Experiments in CUDA, OpenCL, OpenMP and MPI</span></a>
+        <a href="https://github.com/Anser2/PulseTalk"><b>PulseTalk</b><span>A chat room built on Python sockets</span></a>
+        <a href="https://github.com/Anser2/DSA"><b>Data structures and algorithms</b><span>Practice in C++</span></a>
+      </div>
+    </div>
+  </section>
 
-                  <div class="news-item">
-                    <div class="news-date">November 2021</div>
-                    <div class="news-content">
-                      Got admisison offer from NUST.
-                    </div>
-                  </div>
+  <section class="wrap stack papers" id="papers">
+    <h2 class="title">Papers</h2>
+    <ul>
+      <li>
+        <div><a href="https://github.com/Anser2/TITAN-Transformer-based-Intelligent-Task-Allocation-Network/tree/main">TITAN: Transformer-Based Intelligent Task Allocation Network for Dual-Phase Learning and Optimal Scheduling</a><p>With Muhammad Talha, Zuha Fatima and A. Sarwar</p></div>
+        <span>Accepted, AIComps 2026</span>
+      </li>
+      <li>
+        <div><a href="https://github.com/Anser2/Quantization-Trade-offs-in-Small-Language-Models-A-Systematic-Evaluation">Quantization Trade-offs in Small Language Models: A Systematic Evaluation Across Architectures and Benchmarks</a><p>With U. Karamat</p></div>
+        <span>In review, ICAI</span>
+      </li>
+      <li>
+        <div><a href="https://doi.org/10.5194/egusphere-2026-4316">IceWatch: a multimodal deep-learning framework for monitoring glacial lake outburst floods, evaluated at Shisper Glacier, Karakoram</a><p>With Zuha Fatima, Muhammad Talha, Ayesha Kanwal, Sidra Sultana and Nazia Perwaiz</p></div>
+        <span>Preprint, in review, NHESS</span>
+      </li>
+      <li>
+        <div><a href="https://ieeexplore.ieee.org/abstract/document/11360730/">GLOFNet: A Multimodal Dataset for GLOF Monitoring and Prediction</a><p>With Zuha Fatima, Muhammad Talha, Ayesha Kanwal, Sidra Sultana and Nazia Perwaiz</p></div>
+        <span>Published, IEEE ICoDT2 2025</span>
+      </li>
+      <li>
+        <div><a href="https://github.com/Anser2/IceWatch-Forecasting-Catastrophe-using-AI">A Multimodal Framework for Glacial Environmental Analysis: Prospects for GLOF Risk Modeling</a><p>With Zuha Fatima, Muhammad Talha, Ayesha Kanwal, Sidra Sultana and Nazia Perwaiz</p></div>
+        <span>In review, ICACS</span>
+      </li>
+    </ul>
+  </section>
 
-                  <div class="news-item">
-                    <div class="news-date">July 2021</div>
-                    <div class="news-content">
-                      Awarded a scholarship from ECAT.
-                    </div>
-                  </div>
-                </div>
-              </td>
-            </tr>
-          </tbody></table>
+  <section class="path" id="path">
+    <div class="wrap stack">
+      <h2 class="title">How I got here</h2>
+      <ol>
+      <li>
+        <span class="logo"><img src="img/logos/indiana.png" alt="" width="40" height="40"></span>
+        <p><b>Indiana University Bloomington</b> Asking what a car should do when it isn’t sure</p>
+        <span class="when">Fall 2026 to now</span>
+      </li>
+      <li>
+        <span class="logo logo-dark"><img src="img/logos/hazen.svg" alt="" width="92" height="23"></span>
+        <p><b>Hazen.ai</b> Teaching traffic cameras to read</p>
+        <span class="when">May 2025 to Jul 2026</span>
+      </li>
+      <li>
+        <span class="logo"><img src="img/logos/nust.webp" alt="" width="38" height="40"></span>
+        <p><b>SoC Lab, NUST</b> Uncovering masked faces, and the start of IceWatch</p>
+        <span class="when">Aug 2024 to Mar 2025</span>
+      </li>
+      <li>
+        <!-- Global Resources logo: replace GR with an <img> like the ones above -->
+        <span class="logo" aria-hidden="true">GR</span>
+        <p><b>Global Resources</b> Robots that take instructions in plain words</p>
+        <span class="when">Jun 2024 to Aug 2024</span>
+      </li>
+      </ol>
+    </div>
+  </section>
+</main>
 
-          <!-- Experience Section -->
-          <table style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin:0 auto;"><tbody>
-            <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>Experience</h2>
-                <p><strong>Associate Software Engineer</strong>, Hazen.ai — <em>Jun 2025 – Present</em></p>
-                <ul>
-                  <li>VAE-based latent extraction and reconstruction verification for license plate OCR.</li>
-                  <li>OCR models for license number, country, and state; 32M+ synthetic images for robust training.</li>
-                  <li>Optimized pipelines for real-time inference on Jetson.</li>
-                </ul>
-                <p><strong>ML Intern</strong>, SoC Lab, SINES, NUST — <em>Aug 2024 – Mar 2025</em></p>
-                <ul>
-                  <li>GANs for high-fidelity face generation; improved robustness under masks and distortions.</li>
-                  <li>Worked on IceWatch using transformers, CNNs, and LSTMs.</li>
-                </ul>
-                <p><strong>AI Intern</strong>, Global Resources — <em>Jun 2024 – Aug 2024</em></p>
-                <ul>
-                  <li>Integrated LLMs into robotic automation; improved interfaces and logistics.</li>
-                </ul>
-              </td>
-            </tr>
-          </tbody></table>
-
-          <!-- Publications Section -->
-          <table style="width:100%;border:0;border-spacing:0;border-collapse:separate;margin:0 auto;"><tbody>
-            <tr>
-              <td style="padding:16px;width:100%;vertical-align:middle">
-                <h2>Publications/Preprints</h2>
-                
-                <div class="publication-item">
-                  <div class="publication-image">
-                   <img src="images/TITAN.png" alt="A summary image for the publication titled 'TITAN: Transformer-Based Intelligent Task Allocation Network for Dual-Phase Learning and Optimal Scheduling'">
-                  </div>
-                  <div class="publication-content">
-                    <div class="publication-title">
-                      TITAN: Transformer-Based Intelligent Task Allocation Network for Dual-Phase Learning and Optimal Scheduling
-                    </div>
-                    <div class="publication-authors">
-                      M. Anser, M. Talha, Z. Fatima
-                    </div>
-                    <div class="publication-venue">
-                      NeurIPS 2025 – Under Review
-                    </div>
-                    <div class="publication-links">
-                      <a href="#" class="publication-link">Abstract</a>
-                      <a href="#" class="publication-link">Paper</a>
-                      <a href="#" class="publication-link">Code</a>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="publication-item">
-                  <div class="publication-image">
-                   <img src="images/GLOFM.png" alt="Study area for this paper">
-                  </div>
-                  <div class="publication-content">
-                    <div class="publication-title">
-                      A Multimodal Framework for Glacial Environmental Analysis: Prospects for GLOF Risk Modeling
-                    </div>
-                    <div class="publication-authors">
-                      M. Anser, M. Talha, A. Kanwal, Z. Fatima, S. Sultana, N. Perwaiz
-                    </div>
-                    <div class="publication-venue">
-                      IEEE HONET-ICT 2025 – Submitted
-                    </div>
-                    <div class="publication-links">
-                      <a href="#" class="publication-link">Abstract</a>
-                      <a href="#" class="publication-link">Paper</a>
-                      <a href="#" class="publication-link">Dataset</a>
-                    </div>
-                  </div>
-                </div>
-                
-                <div class="publication-item">
-                  <div class="publication-image">
-                   <img src="images/ICEWATCH.png" alt="A summary image for the publication titled 'IceWatch'">
-                  </div>
-                  <div class="publication-content">
-                    <div class="publication-title">
-                      IceWatch: Forecasting Glacial Floods Using AI
-                    </div>
-                    <div class="publication-authors">
-                      M. Anser, Z. Fatima, M. Talha, A. Kanwal, N. Perwaiz, S. Sultana
-                    </div>
-                    <div class="publication-venue">
-                      IEEE JSTARS – Under Review
-                    </div>
-                    <div class="publication-links">
-                      <a href="#" class="publication-link">Abstract</a>
-                      <a href="#" class="publication-link">Paper</a>
-                      <a href="#" class="publication-link">Demo</a>
-                    </div>
-                  </div>
-                </div>
-              </td>
-            </tr>
-          </tbody></table>
-
-          <br><br>
-        </td>
-      </tr>
-    </tbody></table>
-  </body>
+<footer class="foot">
+  <div class="wrap stack">
+    <blockquote>I find inspiration in nature’s resilience, and often see reflections of it in the AI systems I aim to design.</blockquote>
+    <p>My papers live on <a href="https://scholar.google.com/citations?user=j4Ohd7IAAAAJ&amp;hl=en">Scholar</a>, my code on <a href="https://github.com/Anser2">GitHub</a>, and a tidier version of me on <a href="https://linkedin.com/in/ansersohaib">LinkedIn</a>. Or skip all that and <a href="mailto:msohaib@iu.edu">write to me</a>.</p>
+    <small>Muhammad Anser Sohaib, Bloomington, Indiana</small>
+  </div>
+</footer>
+</body>
 </html>
