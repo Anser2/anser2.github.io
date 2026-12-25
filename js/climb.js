@@ -1,4 +1,4 @@
-// The graph behind "How I got here": a stepped line that climbs from the first job at the
+// The graph behind "Experience": a stepped line that climbs from the first job at the
 // bottom to today at the top, then splits into dotted lines, because what comes next is open.
 {
   const canvas = document.querySelector('.climb');
